@@ -16,14 +16,13 @@ const comparisonRows: { capability: string; lite: boolean; full: boolean }[] = [
   { capability: "RBAC (Owner / Admin / Member)",           lite: true,  full: true  },
   { capability: "Projects CRUD module",                    lite: true,  full: true  },
   { capability: "Dashboard overview",                      lite: true,  full: true  },
-  { capability: "Stripe billing + webhook (HMAC-verified)",lite: false, full: true  },
+  { capability: "Stripe Checkout, portal + verified webhook",lite: false, full: true },
+  { capability: "Automated tests",                         lite: false, full: true  },
   { capability: "API keys (hashed) + versioned public API",lite: false, full: true  },
   { capability: "Per-org audit logs",                      lite: false, full: true  },
   { capability: "1-click Vercel deploy + Neon provisioning",lite: true, full: true  },
-  { capability: "Typed API layer (route() + Zod)",         lite: false, full: true  },
-  { capability: "90-second setup walkthrough (Loom)",      lite: false, full: true  },
-  { capability: "Deploy help",                             lite: false, full: true  },
-  { capability: "Priority email support",                  lite: false, full: true  },
+  { capability: "Typed API layer (route() + Zod)",         lite: true,  full: true  },
+  { capability: "Email support, including deploy help",    lite: false, full: true  },
   { capability: "Lifetime updates",                        lite: false, full: true  },
 ];
 
@@ -62,10 +61,9 @@ export default function HomePage() {
             <Button className="px-8 py-3 text-base font-semibold">Get started free</Button>
           </Link>
           <Link href="/login">
-            <Button variant="ghost" className="px-8 py-3 text-base">Sign in to demo</Button>
+            <Button variant="ghost" className="px-8 py-3 text-base">Sign in</Button>
           </Link>
         </div>
-        <p className="mt-3 text-sm text-gray-500">Demo login: owner@acme.test / password123 (after seeding)</p>
       </section>
 
       {/* FEATURES */}
@@ -83,9 +81,9 @@ export default function HomePage() {
 
       {/* LITE vs FULL COMPARISON TABLE */}
       <section className="mx-auto max-w-4xl px-6 py-20">
-        <h2 className="text-center text-3xl font-black sm:text-4xl">Lite (free) vs Full ($99)</h2>
+        <h2 className="text-center text-3xl font-black sm:text-4xl">Lite (free) vs Full ($99.99)</h2>
         <p className="mx-auto mt-3 max-w-xl text-center text-gray-600">
-          Lite covers everything you need to validate an idea. Full is the complete production stack — plus support and lifetime updates.
+          Lite covers everything you need to validate an idea. Full adds billing, API keys, audit logs, tests, support and lifetime updates.
         </p>
         <div className="mt-10 overflow-hidden rounded-xl border border-gray-200 shadow-sm">
           <table className="w-full text-sm">
@@ -93,7 +91,7 @@ export default function HomePage() {
               <tr>
                 <th className="px-5 py-3 text-left font-semibold text-gray-700">Capability</th>
                 <th className="px-5 py-3 text-center font-semibold text-gray-500 w-28">Lite — free</th>
-                <th className="px-5 py-3 text-center font-semibold text-brand w-28">Full — $99</th>
+                <th className="px-5 py-3 text-center font-semibold text-brand w-28">Full — $99.99</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-100">
@@ -125,22 +123,21 @@ export default function HomePage() {
       <section className="bg-indigo-600 py-16 text-white" id="upgrade">
         <div className="mx-auto max-w-3xl px-6 text-center">
           <div className="mb-4 inline-block rounded-full bg-indigo-500 px-4 py-1 text-sm font-semibold">
-            Upgrade to Full — $99
+            Upgrade to Full — $99.99
           </div>
-          <h2 className="text-3xl font-black">The complete production stack.</h2>
+          <h2 className="text-3xl font-black">Add billing, API keys and audit logs.</h2>
           <p className="mx-auto mt-4 max-w-xl text-lg text-indigo-200">
-            Everything in Lite, plus the features that turn a validated idea into a shippable product:
+            Everything in Lite, plus:
           </p>
           <ul className="mx-auto mt-6 max-w-sm space-y-2 text-left text-indigo-100">
             {[
-              "Stripe billing + HMAC-verified webhook",
+              "Stripe Checkout, customer portal and verified webhook",
               "API keys (hashed) + versioned public API (/api/v1/*)",
-              "Per-org audit logs — drop-in compliance trail",
-              "Typed API layer (route() + Zod validation)",
-              "90-second setup walkthrough (Loom)",
-              "Deploy help",
-              "Priority email support — 1 business day",
-              "Lifetime updates — free forever",
+              "Per-org audit logs",
+              "Automated tests for billing, roles and tenant isolation",
+              "Next.js 16",
+              "Email support, including deploy help",
+              "Lifetime updates",
             ].map((item) => (
               <li key={item} className="flex items-start gap-2">
                 <span className="mt-0.5 text-indigo-300">✓</span>
@@ -150,7 +147,7 @@ export default function HomePage() {
           </ul>
           <a href={FULL_VERSION_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block">
             <button className="rounded-lg bg-white px-8 py-3 text-base font-semibold text-indigo-700 transition hover:bg-indigo-50">
-              Upgrade to Full — $99 on Gumroad
+              Upgrade to Full — $99.99 on Gumroad
             </button>
           </a>
           <p className="mt-3 text-sm text-indigo-300">One-time payment · Perpetual license · Lifetime updates included</p>
