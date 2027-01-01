@@ -15,10 +15,13 @@ What happens, in order:
 4. **Deploy.** The `vercel-build` script (`scripts/vercel-setup.mjs`) automatically:
    - `prisma generate`
    - `prisma db push` (creates all tables)
-   - seeds the demo org + `owner@acme.test` / `password123` (idempotent — safe on every deploy)
    - `next build`
 
-Done. Open the deployment URL and sign in.
+Done. Open the deployment URL, go to `/register` and create your account.
+
+To load demo data on a throwaway deployment, set `SEED_DEMO=1`. The demo password is public, so never use it on a real site.
+
+> **Deployed an older version?** Every deploy used to create `owner@acme.test` / `password123`. Delete that user from your database.
 
 ## Option B — Deploy from the CLI
 
@@ -38,15 +41,14 @@ npx vercel deploy --prod --token "$VERCEL_TOKEN"
 ```
 
 The production build runs the same `vercel-build` script as Option A
-(`scripts/vercel-setup.mjs`), so the schema push and demo seed happen automatically.
+(`scripts/vercel-setup.mjs`), so the schema push happens automatically.
 
 ## Troubleshooting
 
 - **First build skipped the DB** (no store attached yet): the build still succeeds.
   Go to **Project → Storage → Create Database → Postgres (Neon)**, then **Redeploy**.
-  `vercel-setup.mjs` will detect `DATABASE_URL` and create + seed the schema.
-- **Want to re-seed**: trigger a redeploy; seeding is idempotent and only adds demo
-  projects when the org has none.
+  `vercel-setup.mjs` will detect `DATABASE_URL` and create the schema.
+- **Want demo data**: set `SEED_DEMO=1` and redeploy; seeding is idempotent.
 - **Custom domain / stable URL**: add it under **Project → Domains**.
 
 ## Env vars reference
@@ -55,4 +57,5 @@ The production build runs the same `vercel-build` script as Option A
 |-----|----------|--------|
 | `DATABASE_URL` | yes | Auto-injected by the Neon store (or paste a Postgres URL) |
 | `AUTH_SECRET` | yes | Generate at generate-secret.vercel.app/32 |
+| `SEED_DEMO` | optional | `1` creates the public demo login |
 | `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` | optional | Enables Google login if both are set |

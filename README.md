@@ -1,6 +1,6 @@
 # SaaS Starter Lite — Free, open-source multi-tenant Next.js boilerplate
 
-A production-quality starting point for a B2B SaaS, covering the free feature set: authentication, multi-tenancy, RBAC, and a Projects CRUD module.
+A starting point for a B2B SaaS, covering the free feature set: authentication, multi-tenancy, RBAC, and a Projects CRUD module.
 
 **License:** MIT — free to use, modify, and ship in your own products.
 
@@ -16,33 +16,36 @@ The free Lite version is fully functional — authentication, organizations, and
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fslashman413%2Fsaas-starter-lite&project-name=saas-starter-lite&repository-name=saas-starter-lite&env=AUTH_SECRET&envDescription=Random%2032-byte%20secret%20for%20session%20encryption&envLink=https%3A%2F%2Fgenerate-secret.vercel.app%2F32&stores=%5B%7B%22type%22%3A%22integration%22%2C%22integrationSlug%22%3A%22neon%22%2C%22productSlug%22%3A%22neon%22%2C%22protocol%22%3A%22storage%22%7D%5D)
 
-Deploy provisions a Neon Postgres store, pushes the schema, and seeds a demo login
-(`owner@acme.test` / `password123`) — sign in and click around immediately.
+Deploy provisions a Neon Postgres store and pushes the schema. Then open `/register` and create your account.
+
+Want demo data on a throwaway deployment? Add the env var `SEED_DEMO=1`. It creates a login whose password is public, so leave it off on a real site.
+
+> **Deployed an older version?** Every deploy used to create `owner@acme.test` / `password123`. Delete that user from your database.
 
 ---
 
 ## Lite vs Full — what's the difference?
 
-| Capability | Lite (free) | Full ($99) |
+| Capability | Lite (free) | Full ($99.99) |
 |---|:---:|:---:|
 | Authentication (email/password + OAuth) | ✓ | ✓ |
 | Multi-tenancy (orgs + members) | ✓ | ✓ |
 | RBAC (Owner / Admin / Member) | ✓ | ✓ |
 | Projects CRUD module | ✓ | ✓ |
 | Dashboard overview | ✓ | ✓ |
-| Stripe billing + webhook (HMAC-verified) | — | ✓ |
+| Stripe Checkout, customer portal and verified webhook | — | ✓ |
+| Automated tests (billing, roles, tenant isolation) | — | ✓ |
+| Next.js version | 15 | 16 |
 | API keys (hashed) + versioned public API | — | ✓ |
 | Per-org audit logs | — | ✓ |
 | 1-click Vercel deploy + Neon provisioning | ✓ | ✓ |
-| Typed API layer (route() + Zod) | — | ✓ |
-| 90-second setup walkthrough (Loom) | — | ✓ |
-| Deploy help | — | ✓ |
-| Priority email support | — | ✓ |
+| Typed API layer (route() + Zod) | ✓ | ✓ |
+| Email support, including deploy help | — | ✓ |
 | Lifetime updates | — | ✓ |
 
-**[Upgrade to Full on Gumroad — $99](https://slashmaster6.gumroad.com/l/kuvajr)**
+**[Upgrade to Full on Gumroad — $99.99](https://slashmaster6.gumroad.com/l/kuvajr)**
 
-One-time payment · Perpetual license · Lifetime updates included · Priority email support
+One-time payment · Perpetual license · Lifetime updates included · Email support
 
 ---
 

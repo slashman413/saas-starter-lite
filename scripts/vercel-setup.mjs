@@ -1,7 +1,8 @@
 // Runs during `vercel build` (see package.json "vercel-build").
 // Goal: make deployment near-zero-config.
-//   - If a real DATABASE_URL is connected, create the schema (prisma db push)
-//     and seed the demo org/user (idempotent).
+//   - If a real DATABASE_URL is connected, create the schema (prisma db push).
+//   - Set SEED_DEMO=1 to also create the demo org and login. It is off by default
+//     because the demo password is public.
 //   - If no DB is attached yet (the very first deploy), skip quietly so the
 //     build still succeeds. Add a Postgres store, then redeploy.
 import { execSync } from "node:child_process";
@@ -33,8 +34,11 @@ try {
   } else {
     run("prisma db push --skip-generate");
   }
-  run("tsx prisma/seed.ts");
-  console.log("[vercel-setup] Schema applied and demo data seeded.");
+  if (process.env.SEED_DEMO === "1") {
+    run("tsx prisma/seed.ts");
+    console.warn("[vercel-setup] SEED_DEMO=1: demo login owner@acme.test / password123 exists. Don't use this on a real site.");
+  }
+  console.log("[vercel-setup] Schema applied.");
 } catch (e) {
   // Don't hard-fail the deploy on a transient DB hiccup; the app still ships.
   console.warn("[vercel-setup] DB setup failed (continuing build):", e?.message);
