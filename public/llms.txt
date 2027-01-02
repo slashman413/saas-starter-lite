@@ -6,14 +6,15 @@ A Next.js 15 (App Router) + TypeScript + Prisma boilerplate for multi-tenant B2B
 ## Stack
 Next.js 15, React 19, TypeScript (strict), Prisma + PostgreSQL, Auth.js v5 (beta), Tailwind CSS, Zod
 
-## Two editions
-- Lite: free, MIT, Next.js 15. Email/password and Google sign-in, organizations and members, roles, projects CRUD, typed API layer, 1-click Vercel deploy. https://github.com/slashman413/saas-starter-lite
-- Full: $99.99 one-time, Next.js 16. Adds Stripe Checkout, customer portal and webhook, hashed API keys with a versioned public API, per-organization audit logs, automated tests, email support and updates. https://slashmaster6.gumroad.com/l/kuvajr
+## Status
+Archived on 2027-01-02: read-only, no longer maintained. The paid full edition has been discontinued.
+
+## Edition
+- Free, MIT, Next.js 15. Email/password and Google sign-in, organizations and members, roles, projects CRUD, typed API layer, 1-click Vercel deploy. https://github.com/slashman413/saas-starter-lite
 
 ## Limits
 - Auth.js v5 is a beta release.
-- Billing in the Full edition is tested against Stripe's mock server. Test a purchase in Stripe test mode before going live.
 - Members belong to organizations. There is no built-in admin panel for the site owner, and no email sending.
 
 ## License
-Lite: MIT. Full: perpetual license for unlimited projects of your own or for clients; the boilerplate itself may not be resold.
+MIT.
