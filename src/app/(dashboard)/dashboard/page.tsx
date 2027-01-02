@@ -33,18 +33,6 @@ export default async function DashboardPage() {
           <li>Invite team members via the Members tab.</li>
           <li>Swap the &quot;Project&quot; model for your real business entity.</li>
         </ul>
-        <p className="mt-4 text-sm">
-          Want billing, API keys, and audit logs?{" "}
-          <a
-            href="https://slashmaster6.gumroad.com/l/kuvajr"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-indigo-600 hover:underline"
-          >
-            Upgrade to the full version
-          </a>
-          .
-        </p>
       </div>
     </div>
   );

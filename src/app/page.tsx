@@ -1,29 +1,11 @@
 import Link from "next/link";
 import { Button, Card } from "@/components/ui";
 
-const FULL_VERSION_URL = "https://slashmaster6.gumroad.com/l/kuvajr";
-
 const features = [
   { title: "Authentication", desc: "Email/password + OAuth (Google) via Auth.js v5, bcrypt, JWT sessions." },
   { title: "Multi-tenancy", desc: "Organizations, memberships, and tenant-scoped data — all queries gated by organizationId." },
   { title: "RBAC", desc: "Owner / Admin / Member roles with a central permission matrix in lib/rbac.ts." },
   { title: "Projects CRUD", desc: "A fully wired generic CRUD module — swap 'Project' for your real business entity." },
-];
-
-const comparisonRows: { capability: string; lite: boolean; full: boolean }[] = [
-  { capability: "Authentication (email/password + OAuth)", lite: true,  full: true  },
-  { capability: "Multi-tenancy (orgs + members)",          lite: true,  full: true  },
-  { capability: "RBAC (Owner / Admin / Member)",           lite: true,  full: true  },
-  { capability: "Projects CRUD module",                    lite: true,  full: true  },
-  { capability: "Dashboard overview",                      lite: true,  full: true  },
-  { capability: "Stripe Checkout, portal + verified webhook",lite: false, full: true },
-  { capability: "Automated tests",                         lite: false, full: true  },
-  { capability: "API keys (hashed) + versioned public API",lite: false, full: true  },
-  { capability: "Per-org audit logs",                      lite: false, full: true  },
-  { capability: "1-click Vercel deploy + Neon provisioning",lite: true, full: true  },
-  { capability: "Typed API layer (route() + Zod)",         lite: true,  full: true  },
-  { capability: "Email support, including deploy help",    lite: false, full: true  },
-  { capability: "Lifetime updates",                        lite: false, full: true  },
 ];
 
 export default function HomePage() {
@@ -37,9 +19,6 @@ export default function HomePage() {
           <Link href="/login">
             <Button variant="ghost">Sign in</Button>
           </Link>
-          <a href={FULL_VERSION_URL} target="_blank" rel="noopener noreferrer">
-            <Button>Full version</Button>
-          </a>
         </div>
       </nav>
 
@@ -79,81 +58,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* LITE vs FULL COMPARISON TABLE */}
-      <section className="mx-auto max-w-4xl px-6 py-20">
-        <h2 className="text-center text-3xl font-black sm:text-4xl">Lite (free) vs Full ($99.99)</h2>
-        <p className="mx-auto mt-3 max-w-xl text-center text-gray-600">
-          Lite covers everything you need to validate an idea. Full adds billing, API keys, audit logs, tests, support and lifetime updates.
-        </p>
-        <div className="mt-10 overflow-hidden rounded-xl border border-gray-200 shadow-sm">
-          <table className="w-full text-sm">
-            <thead className="bg-gray-50">
-              <tr>
-                <th className="px-5 py-3 text-left font-semibold text-gray-700">Capability</th>
-                <th className="px-5 py-3 text-center font-semibold text-gray-500 w-28">Lite — free</th>
-                <th className="px-5 py-3 text-center font-semibold text-brand w-28">Full — $99.99</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {comparisonRows.map(({ capability, lite, full }) => (
-                <tr key={capability} className="hover:bg-gray-50">
-                  <td className="px-5 py-3 text-gray-800">{capability}</td>
-                  <td className="px-5 py-3 text-center">
-                    {lite ? (
-                      <span className="text-green-500 font-semibold">✓</span>
-                    ) : (
-                      <span className="text-gray-300">—</span>
-                    )}
-                  </td>
-                  <td className="px-5 py-3 text-center">
-                    {full ? (
-                      <span className="text-green-500 font-semibold">✓</span>
-                    ) : (
-                      <span className="text-gray-300">—</span>
-                    )}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      {/* UPGRADE CTA */}
-      <section className="bg-indigo-600 py-16 text-white" id="upgrade">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <div className="mb-4 inline-block rounded-full bg-indigo-500 px-4 py-1 text-sm font-semibold">
-            Upgrade to Full — $99.99
-          </div>
-          <h2 className="text-3xl font-black">Add billing, API keys and audit logs.</h2>
-          <p className="mx-auto mt-4 max-w-xl text-lg text-indigo-200">
-            Everything in Lite, plus:
-          </p>
-          <ul className="mx-auto mt-6 max-w-sm space-y-2 text-left text-indigo-100">
-            {[
-              "Stripe Checkout, customer portal and verified webhook",
-              "API keys (hashed) + versioned public API (/api/v1/*)",
-              "Per-org audit logs",
-              "Automated tests for billing, roles and tenant isolation",
-              "Next.js 16",
-              "Email support, including deploy help",
-              "Lifetime updates",
-            ].map((item) => (
-              <li key={item} className="flex items-start gap-2">
-                <span className="mt-0.5 text-indigo-300">✓</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-          <a href={FULL_VERSION_URL} target="_blank" rel="noopener noreferrer" className="mt-8 inline-block">
-            <button className="rounded-lg bg-white px-8 py-3 text-base font-semibold text-indigo-700 transition hover:bg-indigo-50">
-              Upgrade to Full — $99.99 on Gumroad
-            </button>
-          </a>
-          <p className="mt-3 text-sm text-indigo-300">One-time payment · Perpetual license · Lifetime updates included</p>
-        </div>
-      </section>
-
       {/* STACK */}
       <section className="py-12 text-center">
         <p className="text-sm font-semibold uppercase tracking-widest text-gray-400">Built with</p>
@@ -175,9 +79,6 @@ export default function HomePage() {
           <span className="font-bold text-brand">◆ SaaS Starter Lite</span> — free, MIT-licensed multi-tenant Next.js boilerplate.
         </p>
         <div className="mt-2 flex justify-center gap-4">
-          <a href={FULL_VERSION_URL} target="_blank" rel="noopener noreferrer" className="hover:text-brand">
-            Full version on Gumroad
-          </a>
           <Link href="/login" className="hover:text-brand">Sign in</Link>
           <Link href="/register" className="hover:text-brand">Register</Link>
         </div>
